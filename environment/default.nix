@@ -17,6 +17,7 @@ in
       fd
       just
       ripgrep
+      tree
     ];
   };
 
