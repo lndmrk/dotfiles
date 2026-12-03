@@ -730,7 +730,7 @@
       (when (bound-and-true-p display-line-numbers-mode)
         (setq width (+ width (truncate (line-number-display-width 'columns)))))
       (unless (display-graphic-p)
-        (setq width (+1 width)))
+        (setq width (1+ width)))
       (fit-window-to-buffer nil nil nil width width)))
   (defun my-split-window-sensibly (&optional window)
     (let* ((root (window-main-window))
