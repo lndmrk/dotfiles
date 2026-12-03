@@ -1084,58 +1084,6 @@ source of truth for environment variables.
   :after magit)
 #+end_src
 
-*** gptel
-
-#+begin_src emacs-lisp
-(use-package gptel
-  :ensure t
-  :preface
-  (defun my-gptel ()
-    "If a gptel buffer already exists, switch to it. Otherwise, call `gptel'."
-    (interactive)
-    (let ((gptel-buffers (seq-filter
-                          (lambda (b) (with-current-buffer b
-                                        (bound-and-true-p gptel-mode)))
-                          (buffer-list))))
-      (if (= (length gptel-buffers) 1)
-          (pop-to-buffer (car gptel-buffers))
-        (call-interactively #'gptel))))
-  (defun my-gptel-abort ()
-    "Abort gptel and then call `keyboard-quit'."
-    (interactive)
-    (call-interactively #'gptel-abort)
-    (call-interactively #'keyboard-quit))
-  (defun my-gptel-mode ()
-    (set-fill-column -1)
-    (setq-local truncate-lines nil))
-  :init
-  (setopt gptel-backend nil)
-  (setopt gptel-model nil)
-  :custom
-  (gptel-default-mode 'org-mode)
-  :hook
-  ((gptel-mode . my-gptel-mode)
-   (gptel-post-stream . gptel-auto-scroll)
-   (gptel-post-response . gptel-end-of-response))
-  :bind
-  (:map gptel-mode-map
-   ("<S-return>" . newline)
-   ("<return>" . gptel-send)
-   ("C-g" . my-gptel-abort)
-   :map my-gptel-prefix-map
-   ("c" . gptel-context-add)
-   ("g" . gptel-abort)
-   ("i" . my-gptel)
-   ("m" . gptel-menu)
-   ("r" . gptel-rewrite)
-   ("u" . gptel-context-remove-all)))
-#+end_src
-
-#+begin_src emacs-lisp
-(use-package gptel-context
-  :after gptel)
-#+end_src
-
 *** gtk-variant
 
 #+begin_src emacs-lisp
