@@ -917,20 +917,6 @@
    ("M-m" . my-corfu-move-to-minibuffer)))
 #+end_src
 
-*** corfu-terminal
-
-#+begin_src emacs-lisp
-(use-package corfu-terminal
-  :ensure t
-  :preface
-  (defun my-corfu-terminal-mode (&optional frame)
-    (unless (display-graphic-p frame)
-      (corfu-terminal-mode 1)))
-  :init
-  (add-hook 'after-init-hook #'my-corfu-terminal-mode)
-  (add-hook 'after-make-frame-functions #'my-corfu-terminal-mode))
-#+end_src
-
 *** edit-indirect
 
 #+begin_src emacs-lisp
