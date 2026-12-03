@@ -1,13 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Emil Lundmark <emil@lndmrk.se>
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-{ config, pkgs, ... }:
-let
-  ln = config.dotfiles.ln;
-in
+{ pkgs, ... }:
 {
-  home.file.".local/bin/env-ssh".source = ln ./local/bin/env-ssh;
-
   programs.gpg = {
     enable = true;
     settings = {
