@@ -13,6 +13,13 @@ in
     shellcheck
     shfmt
     yamllint
+
+    (hunspell.withDicts (
+      dicts: with dicts; [
+        en_US
+        sv_SE
+      ]
+    ))
   ];
 
   programs.emacs = {
