@@ -16,13 +16,6 @@ in
     shellcheck
     shfmt
     yamllint
-
-    (python3.withPackages (
-      python-pkgs: with python-pkgs; [
-        python-lsp-black
-        python-lsp-server
-      ]
-    ))
   ];
 
   programs.emacs = {
