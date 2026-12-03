@@ -29,6 +29,8 @@ in
       "profile.d/10-locale.sh".source = ln ./config/profile.d/10-locale.sh;
       "profile.d/10-path.sh".source = ln ./config/profile.d/10-path.sh;
       "profile.d/10-python.sh".source = ln ./config/profile.d/10-python.sh;
+      "profile.d/20-hm-session-vars.sh".source =
+        "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";
     };
 
     userDirs = {
