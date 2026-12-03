@@ -7,9 +7,6 @@ let
 in
 {
   home.packages = with pkgs; [
-    clang
-    cmake
-    libtool
     libvterm
     pandoc
     proselint
