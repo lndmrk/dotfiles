@@ -541,7 +541,7 @@
     (defvar my-project-compile-dir nil)
     (cond
      (my-project-compile-dir)
-     ((when-let ((dir (getenv "BUILD_DIR")))
+     ((when-let* ((dir (getenv "BUILD_DIR")))
         (expand-file-name dir (project-root project))))
      ((my-project-workspace-dir project))))
   (defun my-project-compile-advice (fn &rest args)
@@ -561,13 +561,13 @@
     (defvar my-project-workspace-dir nil)
     (or my-project-workspace-dir (project-root project)))
   (defun my-project-file-name ()
-    (when-let ((name (buffer-file-name))
-               (project (project-current)))
+    (when-let* ((name (buffer-file-name))
+                (project (project-current)))
       (file-relative-name name (my-project-workspace-dir project))))
   (defun my-project-mode-line ()
     (defvar my-project-mode-line--value nil)
     (unless my-project-mode-line--value
-      (when-let ((project (project-current)))
+      (when-let* ((project (project-current)))
         (setq-local
          my-project-mode-line--value
          (concat " P:" (project-name project)))))
@@ -581,7 +581,7 @@
   (cl-defmethod project-root ((project (head manual)))
     (cdr project))
   (defun my-project-try-manual (dir)
-    (when-let ((root (locate-dominating-file dir ".project")))
+    (when-let* ((root (locate-dominating-file dir ".project")))
       (cons 'manual root)))
   :custom
   (project-compilation-buffer-name-function #'my-project-prefixed-buffer-name)
@@ -1416,7 +1416,7 @@ ratio.
       comment-start))
   (defun my-tempel-include (elt)
     (pcase-let ((`(i ,name) elt))
-      (when-let ((template (alist-get name (tempel--templates))))
+      (when-let* ((template (alist-get name (tempel--templates))))
         `(l ,@template))))
   :custom
   (tempel-path (expand-file-name (locate-user-emacs-file "templates/*.eld")))
