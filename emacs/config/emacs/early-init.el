@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+;;
 ;; SPDX-FileCopyrightText: 2020 Emil Lundmark <emil@lndmrk.se>
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 

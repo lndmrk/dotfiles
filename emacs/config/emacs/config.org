@@ -229,13 +229,13 @@
   (defun my-config-find-file (filename)
     "Edit config file FILENAME."
     (interactive
-     (let ((config-files
-            (append `(,early-init-file ,user-init-file) my-config--org-files))
-           (collection
-            (lambda (string predicate action)
-              (if (eq action 'metadata)
-                  '(metadata (category . file))
-                (complete-with-action action config-files string predicate)))))
+     (let* ((config-files
+             (append `(,early-init-file ,user-init-file) my-config--org-files))
+            (collection
+             (lambda (string predicate action)
+               (if (eq action 'metadata)
+                   '(metadata (category . file))
+                 (complete-with-action action config-files string predicate)))))
        (list (completing-read
               "Find config file: " collection nil 'require-match))))
     (find-file filename))
@@ -273,7 +273,7 @@
   (defun my-sort-lines-fold-case ()
     "Wrapper around `sort-lines' with `sort-fold-case' set to t."
     (interactive)
-    (let ((sort-fold-case t))
+    (dlet ((sort-fold-case t))
       (call-interactively #'sort-lines))))
 #+end_src
 
@@ -552,6 +552,8 @@
       (cl-letf (((symbol-function 'project-remember-project) #'ignore)
                 ((symbol-function 'project-current)
                  (lambda (&rest _) project))
+                ((symbol-function 'project-name)
+                 (lambda (&rest _) name))
                 ((symbol-function 'project-root)
                  (lambda (&rest _) (or compile root))))
         (apply fn args))))
@@ -572,7 +574,7 @@
     my-project-mode-line--value)
   (defun my-project-prefixed-buffer-name (mode)
     (concat "*"
-            (or name (project-name (project-current)))
+            (project-name (project-current))
             "-"
             (downcase mode)
             "*"))
@@ -1492,7 +1494,7 @@ ratio.
   :after embark
   :preface
   (defun my-embark-inhibit-wlr-advice (fn &rest args)
-    (let ((whole-line-or-region-local-mode nil))
+    (dlet ((whole-line-or-region-local-mode nil))
       (apply fn args)))
   :config
   (advice-add 'embark-act :around #'my-embark-inhibit-wlr-advice)
