@@ -34,11 +34,22 @@ in
     socketActivation.enable = true;
   };
 
-  xdg.configFile = {
-    "bash/bashrc.d/20-emacs.sh".source = ln ./config/bash/bashrc.d/20-emacs.sh;
-    "emacs/config.org".source = ln ./config/emacs/config.org;
-    "emacs/early-init.el".source = ln ./config/emacs/early-init.el;
-    "emacs/init.el".source = ln ./config/emacs/init.el;
-    "emacs/templates/99-default.eld".source = ln ./config/emacs/templates/99-default.eld;
+  systemd.user.services.emacs.Service.Environment = [
+    "GTK_THEME=Adwaita:dark"
+  ];
+
+  xdg = {
+    configFile = {
+      "bash/bashrc.d/20-emacs.sh".source = ln ./config/bash/bashrc.d/20-emacs.sh;
+      "emacs/config.org".source = ln ./config/emacs/config.org;
+      "emacs/early-init.el".source = ln ./config/emacs/early-init.el;
+      "emacs/init.el".source = ln ./config/emacs/init.el;
+      "emacs/templates/99-default.eld".source = ln ./config/emacs/templates/99-default.eld;
+    };
+
+    desktopEntries.emacs = {
+      name = "Emacs";
+      noDisplay = true;
+    };
   };
 }
